@@ -14,7 +14,7 @@ Run them with the system `python` (`ds` environment). Set `GITHUB_TOKEN` (e.g. `
 ## Sources and dates
 
 - **Robotaxi Tracker** polygons come from the Tesla Robotaxi app's fleet areas. Its Austin and Bay Area files were hand-drawn copies until 2026-08-30 (files without properties, edges 25–115 m off on average); all other files, including Dallas and Houston from the start, are Tesla's exact polygons from the app's API. Column `exact` marks these. When an exact shape overlaps the hand-drawn one before it by 90% or more, it replaces that version's geometry instead of adding a version, and `redrawn` gives its date. This applies to Austin, Bay Area, Miami, Orlando and Tampa on 2026-08-30. Their date is the commit date (`date_kind = first_seen`), which is when the tracker recorded the shape, not necessarily when Tesla changed it. History starts with the repo's public import on 2026-04-20.
-- **Traced maps** fill changes after the tracker's last commit (2026-09-10): Austin (2026-10-23 and 2026-11-09), Houston (2026-10-26), Fort Worth (2026-11-02), San Antonio (2026-11-09) and Miami (2026-11-16). Their date is the announcement (`date_kind = announced`, `source = tesla_map`); for Fort Worth and San Antonio Tesla posted the evening before ("available starting tomorrow"). See [Traced maps](#traced-maps).
+- **Traced maps** fill changes after the tracker's last commit (2026-09-10): Austin (2026-10-23 and 2026-11-09), Houston (2026-10-26), Fort Worth (2026-11-02), San Antonio (2026-11-09), Miami (2026-11-16) and Dallas (2026-11-25). Their date is the announcement (`date_kind = announced`, `source = tesla_map`); for Fort Worth and San Antonio Tesla posted the evening before ("available starting tomorrow"). See [Traced maps](#traced-maps).
 - **AV Map** covers Austin (5 versions, June–October 2025) and the Bay Area (July 2025). Its dates are announcement dates from news reports (`date_kind = announced`); `source_url` links each one. The repo has not changed since May 2026.
 - The two agree where they overlap: AV Map's October 2025 Austin shape and the tracker's exact one for April 2026 have an intersection over union of 0.992 (Bay Area: 0.979).
 - `iou_prev` is the overlap with the city's previous version. Values around 0.98–0.99 mark the switch from AV Map to the tracker; lower values are expansions.
@@ -51,12 +51,13 @@ The area is read from the image's fill (Tesla's blue, the app's grey, or a scree
 Notes per map:
 - Houston: Tesla's announcement graphic doesn't line up with OSM roads at any scale (it isn't a plain map render), so an app screenshot is used. Its title box hides the north tip, which is completed by extending the two edges that run under it.
 - Miami 2026-11-16: Tesla's map is 3072 px wide (about 7 m per pixel) and its drawn old geofence matches the 2026-07-25 polygon at every point, so edges should be within a few tens of metres. Not yet compared with robotracker.app.
+- Dallas 2026-11-25: the same kind of map (3072 px, about 11 m per pixel). Its drawn old geofence matches the 2026-08-29 polygon (97% of edge points within 2 px), and a separate fit to OSM roads puts it within a few metres of that. The traced area, 150.3 sq mi, matches the 150.4 the Robotaxi Tracker account reported on X.
 - Austin 2026-10-23 (Circuit of the Americas) comes from a community app screenshot comparing old and new; there was no Tesla post.
 
 When Robotaxi Tracker later records one of these changes, its shape overlaps the traced one by 95% or more and is treated as the same version: an exact app polygon replaces the traced geometry (`redrawn`), anything else is dropped.
 
 ## Known gaps
 
-- Changes after 2026-11-16 are missing until they are traced or the tracker records them.
+- Changes after 2026-11-25 are missing until they are traced or the tracker records them.
 - No Tesla boundaries between AV Map's last version (2025-10-28) and the tracker's first (2026-04-20). Press reports say Austin did not change in that period, which the 0.989 overlap supports.
 - Tesla's announcement maps from before 2026-10 are not traced yet. They could confirm the tracker's dates (which are when it recorded a shape) and fill the gap above.

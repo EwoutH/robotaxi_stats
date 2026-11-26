@@ -11,7 +11,8 @@ Austin,2026-11-09,,announced,tesla_map,75b79cdc6f75,https://x.com/robotaxi/statu
 Bay Area,2025-07-31,2026-04-20,announced,av_map,3c94c4f924c6,https://www.businessinsider.com/teslas-ride-hailing-service-live-in-san-francisco-musk-says-2025-7,2902.49,1120.66,,False,
 Bay Area,2026-04-20,,first_seen,robotaxi_tracker,9c5480dc50ca,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/9c5480dc50ca2e0f07b7df53638364ee4109a250/areas/tesla/bay_area/boundary.geojson,2840.32,1096.65,0.979,True,2026-08-30
 Dallas,2026-04-20,2026-08-29,first_seen,robotaxi_tracker,9c5480dc50ca,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/9c5480dc50ca2e0f07b7df53638364ee4109a250/areas/tesla/dallas/boundary.geojson,79.87,30.84,,True,
-Dallas,2026-08-29,,first_seen,robotaxi_tracker,be25073d54c0,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/be25073d54c070af389b8235dd19947881a764f8/areas/tesla/dallas/boundary.geojson,209.95,81.06,0.381,True,
+Dallas,2026-08-29,2026-11-25,first_seen,robotaxi_tracker,be25073d54c0,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/be25073d54c070af389b8235dd19947881a764f8/areas/tesla/dallas/boundary.geojson,209.95,81.06,0.381,True,
+Dallas,2026-11-25,,announced,tesla_map,cf105df31d50,https://x.com/robotaxi/status/2125657961242726732,389.22,150.28,0.539,False,
 Fort Worth,2026-11-02,,announced,tesla_map,2fedaf7d461e,https://x.com/robotaxi/status/2117128711761985656,375.15,144.85,,False,
 Houston,2026-04-20,2026-10-26,first_seen,robotaxi_tracker,9c5480dc50ca,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/9c5480dc50ca2e0f07b7df53638364ee4109a250/areas/tesla/houston/boundary.geojson,64.41,24.87,,True,
 Houston,2026-10-26,,announced,tesla_map,b3140bc8fdd6,https://x.com/robotaxi/status/2114713219411660978,665.33,256.88,0.097,False,
