@@ -61,8 +61,10 @@ def _check(df, columns, what, operator):
 
 
 def _records(df):
+    # Residents are estimates (areal weighting), so whole people; areas to 0.01 sq mi.
     # Missing values (e.g. a new map whose population isn't computed yet) become null.
-    return df.round(2).astype(object).where(df.notna(), None).to_dict("records")
+    df = df.round({c: 0 for c in ("pop", "pop_added") if c in df}).round(2)
+    return df.astype(object).where(df.notna(), None).to_dict("records")
 
 
 def write_areas(gdf, operator):

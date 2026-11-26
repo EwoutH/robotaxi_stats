@@ -7,7 +7,7 @@ toc: false
 <style>:root { --accent: #d6312b; }</style>
 
 ```js
-import {slug, fmtInt, fmtMonth, areaUnit, prepare, select, metroPicker, segmented, timeline, changeDates, statTiles, ageColor, ageLegend, areaMap, bounds, drawAreas, growthCharts, eventsChart, eventsTable} from "../components/areas.js";
+import {OPERATORS, slug, fmtInt, fmtMonth, areaUnit, prepare, select, metroPicker, segmented, timeline, changeDates, statTiles, ageColor, ageLegend, areaMap, bounds, drawAreas, growthCharts, eventsChart, eventsTable} from "../components/areas.js";
 
 const areas = FileAttachment("../data/tesla_areas.geojson").json();
 const stats = FileAttachment("../data/tesla_stats.json").json();
@@ -15,14 +15,12 @@ const status = FileAttachment("../data/tesla_status.json").json();
 ```
 
 ```js
-const RED = "#d6312b";
+const RED = OPERATORS.tesla.color;
 const PURPLE = "#8a6fd1"; // AV Map in the coverage chart
 const AMBER = "#d9902f"; // Tesla's maps (traced) in the coverage chart
-// Sequential red ramp, light (recent) to dark (old).
-const RAMP = ["#f0a29b", "#ea8c83", "#e3766c", "#dc5f55", "#d6493f", "#c93a31", "#b5322a", "#9e2a23", "#87231d", "#701c17"];
-const data = prepare(areas, stats, {name: "Tesla", color: RED, colorName: "red"});
+const data = prepare(areas, stats, OPERATORS.tesla);
 const {dates, allMetros} = data;
-const color = ageColor(dates[0], dates.at(-1), RAMP);
+const color = ageColor(dates[0], dates.at(-1), OPERATORS.tesla.ramp);
 const fromHash = location.hash.slice(1).split(",");
 ```
 
@@ -55,7 +53,7 @@ const DATE_IS = {announced: "Announced", first_seen: "First seen", opened: "List
 const cybercabMarks = {label: "Cybercab", items: status.cybercab.map((d) => ({...d, title: "First public Cybercab rides"}))};
 ```
 
-<div class="eyebrow"><a href="../">Robotaxi stats</a></div>
+<div class="eyebrow"><a href="../">Robotaxi stats</a> / <a href="./">Service areas</a></div>
 
 # Tesla Robotaxi service areas
 

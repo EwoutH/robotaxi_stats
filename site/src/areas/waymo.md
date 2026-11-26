@@ -6,20 +6,20 @@ toc: false
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
 
 ```js
-import {slug, fmtMonth, areaUnit, prepare, select, metroPicker, segmented, timeline, changeDates, statTiles, ageColor, ageLegend, areaMap, bounds, drawAreas, growthCharts, eventsChart, eventsTable} from "../components/areas.js";
+import {OPERATORS, slug, fmtMonth, areaUnit, prepare, select, metroPicker, segmented, timeline, changeDates, statTiles, ageColor, ageLegend, areaMap, bounds, drawAreas, growthCharts, eventsChart, eventsTable} from "../components/areas.js";
 
 const areas = FileAttachment("../data/waymo_areas.geojson").json();
 const stats = FileAttachment("../data/waymo_stats.json").json();
 ```
 
 ```js
-const data = prepare(areas, stats, {name: "Waymo", color: "#2a78d6", colorName: "blue"});
+const data = prepare(areas, stats, OPERATORS.waymo);
 const {dates, allMetros} = data;
-const color = ageColor(dates[0], dates.at(-1));
+const color = ageColor(dates[0], dates.at(-1), OPERATORS.waymo.ramp);
 const fromHash = location.hash.slice(1).split(",");
 ```
 
-<div class="eyebrow"><a href="../">Robotaxi stats</a></div>
+<div class="eyebrow"><a href="../">Robotaxi stats</a> / <a href="./">Service areas</a></div>
 
 # Waymo service areas
 

@@ -7,21 +7,20 @@ toc: false
 <style>:root { --accent: #139a8a; }</style>
 
 ```js
-import {slug, fmtMonth, areaUnit, prepare, select, metroPicker, segmented, timeline, changeDates, statTiles, ageColor, ageLegend, areaMap, bounds, drawAreas, growthCharts, eventsChart, eventsTable} from "../components/areas.js";
+import {OPERATORS, slug, fmtMonth, areaUnit, prepare, select, metroPicker, segmented, timeline, changeDates, statTiles, ageColor, ageLegend, areaMap, bounds, drawAreas, growthCharts, eventsChart, eventsTable} from "../components/areas.js";
 
 const areas = FileAttachment("../data/zoox_areas.geojson").json();
 const stats = FileAttachment("../data/zoox_stats.json").json();
 ```
 
 ```js
-const data = prepare(areas, stats, {name: "Zoox", color: "#139a8a", colorName: "teal"});
+const data = prepare(areas, stats, OPERATORS.zoox);
 const {dates, allMetros} = data;
-const RAMP = ["#9ee0d4", "#8dd0c4", "#7dc0b4", "#6cafa4", "#5b9f94", "#4b8e84", "#3a7e74", "#296d65", "#185d55", "#084c45"];
-const color = ageColor(dates[0], dates.at(-1), RAMP);
+const color = ageColor(dates[0], dates.at(-1), OPERATORS.zoox.ramp);
 const fromHash = location.hash.slice(1).split(",");
 ```
 
-<div class="eyebrow"><a href="../">Robotaxi stats</a></div>
+<div class="eyebrow"><a href="../">Robotaxi stats</a> / <a href="./">Service areas</a></div>
 
 # Zoox service areas
 
