@@ -45,7 +45,14 @@ const listed = new Map(status.cities.map((d) => [statusRow(d), d]));
 const firstNamed = status.cities.filter((d) => d.since === status.cities_from).map((d) => d.name);
 const soon = status.cities.filter((d) => d.status === "soon" && !allMetros.includes(statusRow(d)));
 const list = (xs) => new Intl.ListFormat("en").format(xs);
+// The same for nodes (e.g. links): the list's words around them.
+const listNodes = (nodes) => {
+  let i = 0;
+  return new Intl.ListFormat("en").formatToParts(nodes.map(() => "x")).map((p) => (p.type === "element" ? nodes[i++] : p.value));
+};
 const DATE_IS = {announced: "Announced", first_seen: "First seen", opened: "Listed open"};
+// First public Cybercab rides per metro (hand-kept list, from Tesla's posts).
+const cybercabMarks = {label: "Cybercab", items: status.cybercab.map((d) => ({...d, title: "First public Cybercab rides"}))};
 ```
 
 <div class="eyebrow"><a href="../">Robotaxi stats</a></div>
@@ -127,10 +134,12 @@ growthCharts(data, sel.timeseries, {picked, width, unit})
 <div class="card">
 
 ```js
-eventsChart(data, sel.events, {metros, width, unit})
+eventsChart(data, sel.events, {metros, width, unit, milestones: cybercabMarks})
 ```
 
 </div>
+
+<p class="small muted">▼ Cybercab: the first public rides in Tesla's two-seat Cybercab (no steering wheel or pedals), from Tesla's announcements: ${listNodes(status.cybercab.map((d) => html`<a href=${d.post_url} target="_blank" rel="noopener">${d.city} (${d.date})</a>`))}. The Robotaxi Model Ys keep running alongside them. In Austin the Cybercab covers the whole service area; for Dallas Tesla has not said.</p>
 
 ## Earliest data, launches and expansions
 
@@ -199,12 +208,23 @@ display(Plot.plot({
       fill: (d) => (d.status === "open" ? "currentColor" : "none"),
       title: (d) => `${d.name} listed as "${d.status}" on tesla.com from ${d.since}${d.since === status.cities_from ? "\n(first capture naming any city)" : d.window_start ? `\n(changed between ${d.window_start} and ${d.since})` : ""}`,
       tip: true
+    }),
+    Plot.dot(status.cybercab, {
+      x: (d) => new Date(d.date),
+      y: "metro",
+      symbol: "triangle",
+      rotate: 180,
+      r: 4.5,
+      dy: -11,
+      fill: "currentColor",
+      title: (d) => `${d.city}: first public Cybercab rides on ${d.date}`,
+      tip: true
     })
   ]
 }));
 ```
 
-<p class="small muted">Bars are boundary versions; faded where a version is only assumed to stay in force. ◆ listed as open on tesla.com, ◇ listed as coming soon.</p>
+<p class="small muted">Bars are boundary versions; faded where a version is only assumed to stay in force. ◆ listed as open on tesla.com, ◇ listed as coming soon, ▼ first public Cybercab rides.</p>
 
 <div class="grid grid-cols-2" style="grid-auto-rows: auto;">
 <div>
@@ -213,6 +233,7 @@ display(Plot.plot({
 
 - Boundary shapes for the ${allMetros.length} metros tesla.com lists as open, ${versions.length} versions in all, each from the date tesla.com first listed it open (or earlier, for ${list(firstNamed)}, which it listed before naming any other city). Up to ${lastAnnounced} they come from [AV Map](https://github.com/path-avmap/av-map-data), dated by news reports of Tesla's announcements. From ${firstSeen} on they come from [Robotaxi Tracker](https://github.com/Robotaxi-Tracker/robotaxi-service-areas), which takes them from the Tesla Robotaxi app's fleet areas.${traced.length ? ` Changes since its last update (${lastTracker}) are traced from the maps Tesla posts with its announcements, or from app screenshots, and dated by the announcement: ${list(traced.map((p) => `${p.city} (${p.valid_from})`))}. Their edges are good to about 100–250 m.` : ""}
 - Residents inside each version, from 2020 Census blocks, counted the same way as for [Waymo](./waymo). Population growth since 2020 is not included.
+- When public Cybercab rides started in each city (${list(status.cybercab.map((d) => d.city))} so far), from Tesla's posts on X; kept by hand.
 - Tesla's own city status ("open" or "coming soon") from archived copies of [tesla.com/robotaxi](https://www.tesla.com/robotaxi), ${status.first_capture} to ${status.last_capture}.
 
 </div>

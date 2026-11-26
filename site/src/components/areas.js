@@ -327,15 +327,17 @@ export function growthCharts(data, timeseries, {picked, width, unit}) {
   return html`<div class="grid grid-cols-2">${area}${pop}</div>`;
 }
 
-// One row per metro, a dot per event sized by the area added.
-export function eventsChart(data, events, {metros, width, unit}) {
+// One row per metro, a dot per event sized by the area added. milestones marks other dated events per metro (e.g. a new
+// vehicle) with a triangle: {label (in the title), items: [{date: "YYYY-MM-DD", metro, title}]}.
+export function eventsChart(data, events, {metros, width, unit, milestones = null}) {
   const {color, colorName} = data.operator;
+  const marked = milestones ? milestones.items.filter((d) => metros.includes(d.metro)) : [];
   return Plot.plot({
-    title: `Earliest data (gray), launches (${colorName}), expansions (open)`,
+    title: `Earliest data (gray), launches (${colorName}), expansions (open)${milestones ? `, ${milestones.label} (▼)` : ""}`,
     width,
     height: 40 + metros.length * 28,
     marginLeft: 100,
-    x: {domain: [new Date(data.dates[0]), new Date(data.dates.at(-1))], grid: true, label: null, insetLeft: 16, insetRight: 16},
+    x: {domain: [new Date(data.dates[0]), new Date(d3.max([data.dates.at(-1), ...marked.map((d) => d.date)]))], grid: true, label: null, insetLeft: 16, insetRight: 16},
     y: {domain: metros, label: null},
     r: {domain: [0, d3.max(data.events, (d) => d.added)], range: [0, 14]},
     marks: [
@@ -352,6 +354,17 @@ export function eventsChart(data, events, {metros, width, unit}) {
           ...(data.hasPop ? {"Residents added": (d) => (d.pop_added == null ? "–" : fmtInt(d.pop_added))} : {})
         },
         tip: {format: {x: fmtDate, y: true, r: false, fill: false, stroke: false}}
+      }),
+      Plot.dot(marked, {
+        x: (d) => new Date(d.date),
+        y: "metro",
+        symbol: "triangle",
+        rotate: 180,
+        r: 4.5,
+        dy: -11,
+        fill: "currentColor",
+        title: (d) => `${d.metro}\n${d.date}\n${d.title}`,
+        tip: true
       })
     ]
   });

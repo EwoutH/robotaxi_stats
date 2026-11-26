@@ -9,6 +9,8 @@ Tesla publishes no service-area polygons, only map images in its Robotaxi app an
 | `trace_maps.py` (by hand) | Map images listed in `data/traced_maps.csv` (Tesla's posts on X, app screenshots); OSM roads from the Geofabrik Texas extract | `data/traced_boundaries.geojson`, `data/traced_fits.csv` |
 | `03_population.py` | `tesla_service_areas.geojson`; 2020 Census blocks and Urban Areas (downloaded into `areas/raw/census/`) | `data/population_versions.csv` |
 
+`data/cybercab_launches.csv` is kept by hand: the date public Cybercab rides started in each city, with Tesla's post on X and a news article. The site marks these dates on the Tesla page.
+
 Run them with the system `python` (`ds` environment). Set `GITHUB_TOKEN` (e.g. `GITHUB_TOKEN=$(gh auth token)`) to avoid GitHub API rate limits. All are safe to re-run daily: script 1 rebuilds from scratch in seconds, script 3 recomputes only cities whose versions changed, and script 2 fetches only captures it has not seen. `.github/workflows/tesla_areas.yml` does this daily on GitHub Actions, commits the results and opens an issue when `boundary_versions.csv` or `status_changes.csv` changes.
 
 ## Sources and dates
