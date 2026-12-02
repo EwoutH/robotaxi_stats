@@ -11,7 +11,7 @@ pixel -> mercator is X = x0 + s * col, Y = y0 - s * row; the fit finds (s, x0, y
   don't pull the fit.
 
 The area is then read from the image (Tesla's blue fill, an app screenshot's grey fill, or the green fill of a
-community screenshot), vectorised, simplified to under a pixel and joined with `union_with` if the map shows
+community screenshot; or the blue fill plus the white old-geofence line around a grey old area), vectorised, simplified to under a pixel and joined with `union_with` if the map shows
 the new area on top of the old one. Results:
   data/traced_boundaries.geojson  one feature per row, EPSG:4326, read by 01_boundaries.py
   data/traced_fits.csv            fit, its checks and the traced area per row
@@ -109,6 +109,8 @@ def region_mask(a, kind):
         return ((gray > 38) | (white_line(a) > 0)).astype(np.uint8)
     if kind == "green":     # community screenshot: added area filled green
         return ((g - r > 40) & (g - b > 40)).astype(np.uint8)
+    if kind == "blue_white":  # announcement map whose old area is grey inside a white line: holes filled later
+        return region_mask(a, "blue") | white_line(a)
     raise ValueError(kind)
 
 

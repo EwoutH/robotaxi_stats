@@ -7,7 +7,8 @@ Austin,2025-10-28,2026-04-20,announced,av_map,3c94c4f924c6,https://x.com/SawyerM
 Austin,2026-04-20,2026-08-31,first_seen,robotaxi_tracker,9c5480dc50ca,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/9c5480dc50ca2e0f07b7df53638364ee4109a250/areas/tesla/austin/boundary.geojson,634.42,244.95,0.992,True,2026-08-30
 Austin,2026-08-31,2026-10-23,first_seen,robotaxi_tracker,0300274d09d3,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/0300274d09d31039692d0603f813e197cc806a27/areas/tesla/austin/boundary.geojson,683.57,263.93,0.928,True,
 Austin,2026-10-23,2026-11-09,announced,tesla_map,29da5cb568ef,https://www.teslaoracle.com/2026/10/23/tesla-expands-cybercab-robotaxi-austin-geofence-ahead-of-2026-us-grand-prix/,704.89,272.16,0.97,False,
-Austin,2026-11-09,,announced,tesla_map,75b79cdc6f75,https://x.com/robotaxi/status/2119746828191027346,1147.5,443.05,0.614,False,
+Austin,2026-11-09,2026-12-02,announced,tesla_map,75b79cdc6f75,https://x.com/robotaxi/status/2119746828191027346,1147.5,443.05,0.614,False,
+Austin,2026-12-02,,announced,tesla_map,00a91ae831cd,https://x.com/robotaxi/status/2128238271448973561,1791.84,691.84,0.637,False,
 Bay Area,2025-07-31,2026-04-20,announced,av_map,3c94c4f924c6,https://www.businessinsider.com/teslas-ride-hailing-service-live-in-san-francisco-musk-says-2025-7,2902.49,1120.66,,False,
 Bay Area,2026-04-20,,first_seen,robotaxi_tracker,9c5480dc50ca,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/9c5480dc50ca2e0f07b7df53638364ee4109a250/areas/tesla/bay_area/boundary.geojson,2840.32,1096.65,0.979,True,2026-08-30
 Dallas,2026-04-20,2026-08-29,first_seen,robotaxi_tracker,9c5480dc50ca,https://github.com/Robotaxi-Tracker/robotaxi-service-areas/blob/9c5480dc50ca2e0f07b7df53638364ee4109a250/areas/tesla/dallas/boundary.geojson,79.87,30.84,,True,
