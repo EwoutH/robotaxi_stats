@@ -14,6 +14,8 @@ Normally a poll makes two requests: the page and its counter bundle. Conditional
 
 Schedule: `*-*-* 00,06,12,18:17:00 Europe/Amsterdam` (four polls per local calendar day). The homelab platform is documented in `/etc/homelab/platform.md`; it fetches `main` for each run. A temporary user timer can test the schedule; the permanent job is configured by the owner through the homelab repository.
 
+The temporary timer `robotaxi-tesla-mileage-test.timer` was started on 7 December 2026 and its service was tested. It uses this project checkout, has a 110-second runtime limit, and disappears on reboot. Permanent registration is requested in [homelab issue 28](https://github.com/EwoutH/homelab/issues/28). Stop the temporary timer and service when enabling the permanent job to avoid duplicate polls.
+
 ```nix
 homelab.jobs.tesla-mileage = {
   description = "Poll Tesla Robotaxi mileage counter constants";

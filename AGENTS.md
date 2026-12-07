@@ -12,4 +12,4 @@ Public repo with data and analysis on robotaxi services, one folder per topic un
 
 ## Status
 
-`mileage/tesla/poll.py` uses the homelab platform (`/etc/homelab/platform.md`) for four daily polls of Tesla's counter constants, with persistent state under `/srv/mobility/data/internal/robotaxi_stats/tesla_mileage/`; see its README. Implementation added on 2026-12-07; live requests currently return HTTP 403. Permanent scheduling requires the owner's homelab job entry.
+`mileage/tesla/poll.py` uses the homelab platform (`/etc/homelab/platform.md`) for four daily polls of Tesla's counter constants, with persistent state under `/srv/mobility/data/internal/robotaxi_stats/tesla_mileage/`; see its README. On 2026-12-07 the temporary user timer `robotaxi-tesla-mileage-test.timer` was started for 00:17, 06:17, 12:17 and 18:17 Europe/Amsterdam. Live requests return HTTP 403, recorded as failed attempts without mileage. Permanent job requested in https://github.com/EwoutH/homelab/issues/28; stop the temporary timer when enabling it.
