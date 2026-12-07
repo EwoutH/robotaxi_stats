@@ -6,7 +6,7 @@ Tesla publishes no service-area polygons, only map images in its Robotaxi app an
 |---|---|---|
 | `01_boundaries.py` | `data/traced_boundaries.geojson`; [Robotaxi Tracker](https://github.com/Robotaxi-Tracker/robotaxi-service-areas) (CC BY 4.0), every commit touching `areas/tesla/`; [AV Map](https://github.com/path-avmap/av-map-data) (MIT) at a pinned commit | `data/boundary_versions.csv`, `tesla_service_areas.geojson` |
 | `02_city_status.py` | Wayback Machine captures of [tesla.com/robotaxi](https://www.tesla.com/robotaxi), one per day, only new ones on re-runs | `data/page_captures.csv`, `data/page_cities.csv`, `data/status_changes.csv` |
-| `trace_maps.py` (by hand) | Map images listed in `data/traced_maps.csv` (Tesla's posts on X, app screenshots); OSM roads from the Geofabrik Texas extract | `data/traced_boundaries.geojson`, `data/traced_fits.csv` |
+| `trace_maps.py` (by hand) | Map images listed in `data/traced_maps.csv` (Tesla's posts on X, app screenshots); OSM roads from the metro's Geofabrik extract | `data/traced_boundaries.geojson`, `data/traced_fits.csv` |
 | `03_population.py` | `tesla_service_areas.geojson`; 2020 Census blocks and Urban Areas (downloaded into `areas/raw/census/`) | `data/population_versions.csv` |
 
 `data/cybercab_launches.csv` is kept by hand: the date public Cybercab rides started in each city, with Tesla's post on X and a news article. The site marks these dates on the Tesla page.
@@ -16,7 +16,7 @@ Run them with the system `python` (`ds` environment). Set `GITHUB_TOKEN` (e.g. `
 ## Sources and dates
 
 - **Robotaxi Tracker** polygons come from the Tesla Robotaxi app's fleet areas. Its Austin and Bay Area files were hand-drawn copies until 2026-08-30 (files without properties, edges 25–115 m off on average); all other files, including Dallas and Houston from the start, are Tesla's exact polygons from the app's API. Column `exact` marks these. When an exact shape overlaps the hand-drawn one before it by 90% or more, it replaces that version's geometry instead of adding a version, and `redrawn` gives its date. This applies to Austin, Bay Area, Miami, Orlando and Tampa on 2026-08-30. Their date is the commit date (`date_kind = first_seen`), which is when the tracker recorded the shape, not necessarily when Tesla changed it. History starts with the repo's public import on 2026-04-20.
-- **Traced maps** fill changes after the tracker's last commit (2026-09-10): Austin (2026-10-23, 2026-11-09 and 2026-12-02), Houston (2026-10-26), Fort Worth (2026-11-02), San Antonio (2026-11-09), Miami (2026-11-16) and Dallas (2026-11-25). Their date is the announcement (`date_kind = announced`, `source = tesla_map`); for Fort Worth and San Antonio Tesla posted the evening before ("available starting tomorrow"). See [Traced maps](#traced-maps).
+- **Traced maps** fill changes after the tracker's last commit (2026-09-10): Austin (2026-10-23, 2026-11-09 and 2026-12-02), Houston (2026-10-26), Fort Worth (2026-11-02), San Antonio (2026-11-09), Miami (2026-11-16 and 2026-12-07) and Dallas (2026-11-25). Their date is the announcement (`date_kind = announced`, `source = tesla_map`); for Fort Worth and San Antonio Tesla posted the evening before ("available starting tomorrow"). See [Traced maps](#traced-maps).
 - **AV Map** covers Austin (5 versions, June–October 2025) and the Bay Area (July 2025). Its dates are announcement dates from news reports (`date_kind = announced`); `source_url` links each one. The repo has not changed since May 2026.
 - The two agree where they overlap: AV Map's October 2025 Austin shape and the tracker's exact one for April 2026 have an intersection over union of 0.992 (Bay Area: 0.979).
 - `iou_prev` is the overlap with the city's previous version. Values around 0.98–0.99 mark the switch from AV Map to the tracker; lower values are expansions.
@@ -43,7 +43,7 @@ These are 2020 counts on 2025–2026 boundaries, so growth since 2020 is missing
 
 `trace_maps.py` turns map images into polygons for changes neither community dataset has. Each row of `data/traced_maps.csv` gives the image (URL and SHA-256), its credit and the post or article it comes from, how to georeference it and which pixels are the service area. Tesla's maps and the app are north-up Web Mercator renders, so three parameters (scale and offset) place an image:
 
-- `fit = roads`: the image's road lines are matched to OpenStreetMap roads (motorway to secondary, from the Geofabrik Texas extract via `areas/waymo/georef.py`), over a wide range of scales and shifts around the row's start guess.
+- `fit = roads`: the image's road lines are matched to OpenStreetMap roads (motorway to secondary, from the metro's Geofabrik extract via `areas/waymo/georef.py`), over a wide range of scales and shifts around the row's start guess.
 - `fit = outline`: the image draws a boundary we already have (the "Old geofence"), and its line is matched to that polygon, with changed parts capped.
 
 The area is read from the image's fill (Tesla's blue, the app's grey, or a screenshot's green; or the blue fill plus the white old-geofence line when the old area is drawn grey), vectorised, moved in by half the drawn line and joined with the previous version where the map draws the new area on top of it (`union_with`). The script is run by hand after adding a row; `01_boundaries.py` then reads its output like the other sources. It needs `opencv-python-headless` and `scipy`, and `osmium` the first time it reads the OSM extract. QA images (OSM roads and the traced edge drawn on each image) go to `areas/raw/tesla_maps/qa/`.
@@ -55,12 +55,13 @@ Notes per map:
 - Miami 2026-11-16: Tesla's map is 3072 px wide (about 7 m per pixel) and its drawn old geofence matches the 2026-07-25 polygon at every point, so edges should be within a few tens of metres. Not yet compared with robotracker.app.
 - Dallas 2026-11-25: the same kind of map (3072 px, about 11 m per pixel). Its drawn old geofence matches the 2026-08-29 polygon (97% of edge points within 2 px), and a separate fit to OSM roads puts it within a few metres of that. The traced area, 150.3 sq mi, matches the 150.4 the Robotaxi Tracker account reported on X.
 - Austin 2026-12-02: the same kind of map (3072 px, about 24 m per pixel). It draws the old area (our 2026-11-09 trace) grey inside a white line, which matches that trace at 91% of edge points within 2 px, as expected for a trace from an 800 px map. A separate fit to OSM roads (every OSM motorway and trunk point on a drawn road) puts the image within 40–140 m of the outline fit at its corners. The whole area is read from this map rather than joined with the coarser 2026-11-09 trace, whose edge sticks out past the drawn line by up to 3 px (1.3 sq mi in total): 691.8 sq mi.
+- Miami 2026-12-07: the 2048 px map shows the previous area grey inside a thin white line. That line matches the 2026-11-16 trace at every sampled edge point within 2 px; the fit is about 16 m per pixel. The blue added area is joined with the previous trace to retain the grey interior: 125.1 sq mi, up from 59.2 sq mi.
 - Austin 2026-10-23 (Circuit of the Americas) comes from a community app screenshot comparing old and new; there was no Tesla post.
 
 When Robotaxi Tracker later records one of these changes, its shape overlaps the traced one by 95% or more and is treated as the same version: an exact app polygon replaces the traced geometry (`redrawn`), anything else is dropped.
 
 ## Known gaps
 
-- Changes after 2026-12-02 are missing until they are traced or the tracker records them.
+- Changes after 2026-12-07 are missing until they are traced or the tracker records them.
 - No Tesla boundaries between AV Map's last version (2025-10-28) and the tracker's first (2026-04-20). Press reports say Austin did not change in that period, which the 0.989 overlap supports.
 - Tesla's announcement maps from before 2026-10 are not traced yet. They could confirm the tracker's dates (which are when it recorded a shape) and fill the gap above.
