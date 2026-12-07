@@ -12,4 +12,4 @@ Public repo with data and analysis on robotaxi services, one folder per topic un
 
 ## Status
 
-Moved from `EwoutH/sandbox1/waymo_area` on 2026-11-03 with full history. Nothing in progress.
+`mileage/tesla/poll.py` uses the homelab platform (`/etc/homelab/platform.md`) for four daily polls of Tesla's counter constants, with persistent state under `/srv/mobility/data/internal/robotaxi_stats/tesla_mileage/`; see its README. Implementation added on 2026-12-07; live requests currently return HTTP 403. Permanent scheduling requires the owner's homelab job entry.
