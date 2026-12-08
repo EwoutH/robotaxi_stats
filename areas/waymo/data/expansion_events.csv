@@ -6,9 +6,11 @@ Austin,2025-07-17,expansion,53.9,0.0,35.49,89.38
 Austin,2026-01-13,expansion,43.03,0.11,89.38,132.29
 Austin,2026-09-16,expansion,18.19,0.36,132.29,150.13
 Dallas,2026-02-24,launch,47.42,0.0,0.0,47.42
+Dallas,2026-12-08,expansion,40.84,0.12,47.42,88.15
 Denver,2026-09-01,launch,58.41,0.0,0.0,58.41
 Houston,2026-02-24,launch,22.45,0.0,0.0,22.45
 Houston,2026-06-06,expansion,27.19,0.05,22.45,49.59
+Houston,2026-12-08,expansion,21.05,0.01,49.59,70.64
 Las Vegas,2026-09-14,launch,23.35,0.0,0.0,23.35
 Las Vegas,2026-11-05,expansion,24.03,0.02,23.35,47.36
 Los Angeles,2024-03-14,launch,55.82,0.0,0.0,55.82
@@ -20,11 +22,13 @@ Los Angeles,2026-10-27,expansion,89.17,0.37,124.53,213.33
 Miami,2026-01-22,launch,51.57,0.0,0.0,51.57
 Miami,2026-04-08,expansion,38.39,0.73,51.57,89.22
 Miami,2026-05-13,expansion,62.2,0.26,89.22,151.17
+Miami,2026-12-08,expansion,65.22,3.7,151.17,212.69
 Nashville,2026-04-07,launch,49.95,0.0,0.0,49.95
 Nashville,2026-10-27,expansion,29.29,0.01,49.95,79.23
 Orlando,2026-02-24,launch,57.99,0.0,0.0,57.99
 Orlando,2026-08-13,expansion,8.49,0.08,57.99,66.4
 Orlando,2026-10-27,expansion,52.16,0.2,66.4,118.36
+Orlando,2026-12-08,expansion,57.65,10.2,118.36,165.81
 Phoenix,2022-12-16,earliest_data,89.22,0.0,0.0,89.22
 Phoenix,2023-05-04,expansion,85.84,1.04,89.22,174.02
 Phoenix,2023-07-07,expansion,42.15,1.13,174.02,215.04
@@ -46,3 +50,4 @@ San Francisco,2026-01-31,expansion,13.3,1.86,266.36,277.8
 San Francisco,2026-05-20,expansion,62.98,2.22,277.8,338.56
 San Francisco,2026-10-27,expansion,10.06,0.72,338.56,347.91
 Tampa,2026-09-01,launch,45.37,0.0,0.0,45.37
+Tampa,2026-12-08,expansion,45.23,3.54,45.37,87.06
