@@ -5,3 +5,6 @@ __pycache__/
 
 # Census downloads and caches (areas/census.py), regenerable
 /areas/raw/
+
+# Rendered animations (areas/animations), regenerable
+/areas/animations/out/
